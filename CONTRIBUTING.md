@@ -61,7 +61,11 @@ first so we can agree on the approach before you spend time on it.
   `## Unreleased` heading at the top (create the heading if it is not there).
 - New settings need a default in `Prefs.registerDefaults()`.
 
-Every pull request is built by GitHub Actions. It must be green.
+Every pull request is built by GitHub Actions, and the build must be green.
+The built app is attached to the run ("Artifacts" on the run's page), so a
+change can be tried without building it. If this is your first pull request
+here, the build starts after the maintainer approves it; that is a GitHub
+safety rule, not a judgement of your change.
 
 ## Reporting a bug
 

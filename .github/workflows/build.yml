@@ -31,6 +31,15 @@ jobs:
       - name: Zip the app
         run: ditto -c -k --keepParent build/EdgeDial.app EdgeDial.zip
 
+      # The built app can be downloaded from the run's page for 14 days, so a
+      # pull request can be tried without building it.
+      - name: Keep the build as a download
+        uses: actions/upload-artifact@v7
+        with:
+          name: EdgeDial
+          path: EdgeDial.zip
+          retention-days: 14
+
       - name: Publish a release for a version tag
         if: github.ref_type == 'tag'
         env:
