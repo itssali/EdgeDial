@@ -12,5 +12,23 @@
     <description>EdgeDial releases</description>
     <language>en</language>
     <!-- NEW RELEASES GO BELOW THIS LINE -->
+    <item>
+      <title>EdgeDial 1.1</title>
+      <pubDate>Thu, 31 Dec 2026 15:15:38 +0000</pubDate>
+      <link>https://github.com/itssali/EdgeDial/releases/tag/v1.1</link>
+      <sparkle:version>1.1</sparkle:version>
+      <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <ul>
+          <li>EdgeDial can now update itself. It asks GitHub once a day whether a newer version exists and offers to install it. You can turn this off in Settings, and "Check for Updates…" is in the menu.</li>
+          <li>The welcome guide has a third choice: check for updates.</li>
+          <li>Both version numbers inside the app now match the release number.</li>
+        </ul>
+      ]]></description>
+      <enclosure url="https://github.com/itssali/EdgeDial/releases/download/v1.1/EdgeDial.zip"
+                 length="1694404" type="application/octet-stream"
+                 sparkle:edSignature="no1EJSzn05unpcIfBaJb/2tr7ZizZdn39HkgFMEweolh8VS1caw9d1iN2oNOxGMOcG/t2pISuWiM1/cgXiqyBg=="/>
+    </item>
   </channel>
 </rss>
