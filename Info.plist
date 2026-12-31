@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>EdgeDial</string>
 	<key>CFBundleExecutable</key>
 	<string>EdgeDial</string>
 	<key>CFBundleIconFile</key>
@@ -13,8 +15,6 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>EdgeDial</string>
-	<key>CFBundleDisplayName</key>
 	<string>EdgeDial</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
@@ -26,17 +26,17 @@
 	<string>13.0</string>
 	<key>LSUIElement</key>
 	<true/>
-	<key>NSHumanReadableCopyright</key>
-	<string>Copyright © 2026 Ali Nasser. MIT License.</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2026 Ali Nasser. MIT License.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
 	<key>SUFeedURL</key>
 	<string>https://raw.githubusercontent.com/itssali/EdgeDial/main/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>zdeGWEEIjIZuH+GQ5Sw0rdWwNSX3DaRBvqMtaEs5UMM=</string>
-	<key>SUEnableAutomaticChecks</key>
-	<true/>
 </dict>
 </plist>
