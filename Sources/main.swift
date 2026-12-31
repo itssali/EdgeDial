@@ -9,6 +9,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Prefs.registerDefaults()
+        _ = Updates.shared   // starts the updater and its daily check
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         let menu = NSMenu()
@@ -53,6 +54,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
     /// The menu is rebuilt each time it opens so the tick mark is always current.
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
+        if Updates.shared.updateWaiting {
+            let update = NSMenuItem(title: "Update Available…", action: #selector(checkForUpdates), keyEquivalent: "")
+            update.target = self
+            menu.addItem(update)
+            menu.addItem(.separator())
+        }
         let toggle = NSMenuItem(title: "Edge Gestures", action: #selector(toggleEnabled), keyEquivalent: "")
         toggle.target = self
         toggle.state = Prefs.enabled ? .on : .off
@@ -69,8 +76,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         let guide = NSMenuItem(title: "Welcome Guide…", action: #selector(openGuide), keyEquivalent: "")
         guide.target = self
         menu.addItem(guide)
+        let updates = NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
+        updates.target = self
+        menu.addItem(updates)
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Quit EdgeDial", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+    }
+
+    @objc private func checkForUpdates() {
+        Updates.shared.check()
     }
 
     @objc private func toggleEnabled() {

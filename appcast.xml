@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The list of EdgeDial releases that the app reads to find updates (Sparkle).
+  Tools/release.sh adds one <item> per release, newest first. Each item's
+  signature is made with the maintainer's private key, so changing an item by
+  hand makes the app refuse that update.
+-->
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>EdgeDial</title>
+    <link>https://github.com/itssali/EdgeDial</link>
+    <description>EdgeDial releases</description>
+    <language>en</language>
+    <!-- NEW RELEASES GO BELOW THIS LINE -->
+  </channel>
+</rss>

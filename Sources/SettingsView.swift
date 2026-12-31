@@ -174,6 +174,7 @@ struct PadPreview: View {
     let right: String?
     let top: String?
     var done: Set<Edge> = []
+    var tint: Color = .accentColor   // Tools/demo passes a fixed colour
 
     var body: some View {
         GeometryReader { geometry in
@@ -198,7 +199,7 @@ struct PadPreview: View {
                 }
                 ForEach(Array(fingers.enumerated()), id: \.offset) { _, finger in
                     Circle()
-                        .fill(Color.accentColor)
+                        .fill(tint)
                         .frame(width: 16, height: 16)
                         .offset(x: finger.x * width - 8, y: (1 - finger.y) * height - 8)
                 }
@@ -212,7 +213,7 @@ struct PadPreview: View {
 
     private func zoneShape(symbol: String, done: Bool) -> some View {
         Rectangle()
-            .fill((done ? Color.green : Color.accentColor).opacity(done ? 0.32 : 0.22))
+            .fill((done ? Color.green : tint).opacity(done ? 0.32 : 0.22))
             .overlay(Image(systemName: done ? "checkmark" : symbol).font(.system(size: 10)).foregroundStyle(.secondary))
             .animation(.easeOut(duration: 0.2), value: done)
     }

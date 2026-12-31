@@ -1,5 +1,10 @@
 name: Build
 
+# Every push and pull request is built, so a change that does not compile is
+# caught. Pushing a tag like v1.2 also publishes that build as a release.
+# The update feed (appcast.xml) is not touched here: the maintainer signs the
+# released zip and updates the feed with Tools/release.sh.
+
 on:
   push:
     branches: [main]
@@ -21,6 +26,7 @@ jobs:
             export EDGEDIAL_VERSION="${GITHUB_REF_NAME#v}"
           fi
           ./build.sh
+          codesign --verify --deep --strict build/EdgeDial.app
 
       - name: Zip the app
         run: ditto -c -k --keepParent build/EdgeDial.app EdgeDial.zip
@@ -30,5 +36,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          {
+            echo "## What's new"
+            echo
+            Tools/changelog-section.sh "$VERSION"
+            echo
+            cat .github/release-footer.md
+          } > notes.md
           gh release create "$GITHUB_REF_NAME" EdgeDial.zip \
-            --title "EdgeDial ${GITHUB_REF_NAME#v}" --generate-notes
+            --title "EdgeDial $VERSION" --notes-file notes.md

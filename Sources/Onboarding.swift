@@ -123,10 +123,11 @@ private struct OptionsPage: View {
     @AppStorage(Key.swapSides) private var swapSides = false
     @State private var launchAtLogin = LoginItem.isOn
     @State private var loginError: String?
+    @State private var checksAutomatically = Updates.shared.checksAutomatically
 
     var body: some View {
         VStack(spacing: 14) {
-            PageTitle("Make it yours", "Two choices to start with. Everything else is in Settings.")
+            PageTitle("Make it yours", "Three choices to start with. Everything else is in Settings.")
             VStack(spacing: 0) {
                 OptionRow(title: "Launch at login",
                           caption: "Start EdgeDial when you log in, so the edges always work.",
@@ -135,6 +136,10 @@ private struct OptionsPage: View {
                 OptionRow(title: "Swap sides",
                           caption: "Volume on the right edge, brightness on the left.",
                           isOn: $swapSides)
+                Divider().padding(.leading, 16)
+                OptionRow(title: "Check for updates",
+                          caption: "Ask GitHub once a day whether a newer version exists.",
+                          isOn: $checksAutomatically)
             }
             .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.05)))
             .padding(.top, 6)
@@ -157,6 +162,7 @@ private struct OptionsPage: View {
             loginError = LoginItem.set(wanted)
             launchAtLogin = LoginItem.isOn
         }
+        .onChange(of: checksAutomatically) { wanted in Updates.shared.checksAutomatically = wanted }
     }
 }
 

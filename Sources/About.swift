@@ -8,6 +8,8 @@ enum Links {
 
 /// The "About" block at the bottom of Settings.
 struct AboutSection: View {
+    @State private var checksAutomatically = Updates.shared.checksAutomatically
+
     private var version: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
     }
@@ -29,6 +31,17 @@ struct AboutSection: View {
                 }
             }
             .padding(.vertical, 4)
+
+            Toggle(isOn: $checksAutomatically) {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Check for updates automatically")
+                    Text("Asks GitHub once a day whether a newer version exists.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .onChange(of: checksAutomatically) { wanted in Updates.shared.checksAutomatically = wanted }
+            Button("Check for Updates…") { Updates.shared.check() }
 
             link("Support me on GitHub", caption: "Follow me or star the project. It really helps.",
                  symbol: "heart.fill", tint: .pink, to: Links.profile)

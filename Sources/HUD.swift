@@ -104,7 +104,8 @@ final class HUD {
     }
 }
 
-private struct HUDView: View {
+/// Not private: Tools/demo draws it for the README animation.
+struct HUDView: View {
     @ObservedObject var model: HUDModel
 
     private var symbol: String {

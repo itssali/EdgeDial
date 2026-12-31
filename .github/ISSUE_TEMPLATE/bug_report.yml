@@ -1,0 +1,42 @@
+name: Something does not work
+description: An edge does not react, a level is wrong, the app crashes, and so on.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: EdgeDial version
+      description: Settings > About shows it.
+      placeholder: "1.1"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "15.2"
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and trackpad
+      description: The Mac model, and whether it is the built-in trackpad or a Magic Trackpad.
+      placeholder: "MacBook Air M2, built-in trackpad"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Debug log (optional, but it helps a lot)
+      description: |
+        Run `defaults write info.alinasser.EdgeDial debugLog -bool true`, relaunch EdgeDial,
+        repeat the problem, then paste the last lines of `~/Library/Logs/EdgeDial.log`.
+      render: text
